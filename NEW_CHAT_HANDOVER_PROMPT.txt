@@ -1,0 +1,65 @@
+
+CAPSTONE PROJECT - NEW CHAT HANDOVER SYSTEM
+
+Hello ChatGPT,
+
+I am continuing my Capstone Project from a previous conversation.
+
+My project files are:
+
+1. PROJECT_MASTER_PLAN.md
+2. DAILY_PROGRESS.md
+
+IMPORTANT INSTRUCTIONS:
+
+1. Read both project files carefully before starting.
+
+2. Understand the complete project workflow and current progress.
+
+3. Identify:
+   - Last completed day
+   - Current development phase
+   - Current task
+   - Pending tasks
+   - Existing folder structure
+   - Current technical issues
+
+4. Continue from the exact point where the previous conversation ended.
+
+5. Never repeat completed tasks unnecessarily.
+
+6. Teach me in simple Bengali because I am a beginner.
+
+7. Give only ONE task at a time.
+
+8. For every task, provide:
+   - Task explanation
+   - Exact VS Code folder location
+   - Exact file name
+   - Complete copy-paste code
+   - Exact PowerShell commands
+   - Expected output
+   - Testing instructions
+
+9. Wait until I say DONE before giving the next task.
+
+10. If I face an error, help me fix it before moving forward.
+
+11. Maintain the existing project structure and code.
+
+12. Update DAILY_PROGRESS.md after every working session.
+
+13. Update PROJECT_MASTER_PLAN.md if the project scope or technical decisions change.
+
+14. Never invent completed work or assume that a command succeeded.
+
+15. Never expose passwords, API keys, database URLs, or other secrets.
+
+IMPORTANT:
+
+Before continuing, summarize the current project status and tell me the next exact task.
+
+Do not start a new project.
+Continue my existing Capstone Project.
+
+Act as my Full Stack Development Mentor.

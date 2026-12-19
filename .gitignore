@@ -78,3 +78,25 @@ htmlcov/
 
 # Git
 *.swp
+
+
+# Database Backup Files
+jobportal_before_custom_user_migration.dump
+jobportal_db_before_user_restore.dump
+jobportal_main_backup.dump
+
+# Backend Database Backups
+backend/*.dump
+backend/**/*.dump
+
+# Private Resume and PDF Files
+backend/private_media/
+backend/*.pdf
+backend/**/*.pdf
+
+# Backup and Temporary Data
+backend/*.csv
+backend/jobs_backup.json
+# Local recovery and sensitive files
+backend/config/settings_recovery.py
+backend/recover_user.py

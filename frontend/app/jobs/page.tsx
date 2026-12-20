@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -12,12 +12,14 @@ type Job = {
   company_name?: string;
   location: string;
   description: string;
+  requirements?: string;
   salary: string;
   job_type: string;
 };
 
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+const API_URL = (
+  process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000"
+).replace(/\/$/, "");
 
 const getCompanyInitial = (company: string) =>
   company?.trim().charAt(0).toUpperCase() || "C";
@@ -40,12 +42,26 @@ export default function JobsPage() {
   const [error, setError] = useState("");
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
+  const [searchTerm, setSearchTerm] = useState("");
+  const [locationTerm, setLocationTerm] = useState("");
+
+  // Read search parameters from the URL
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+
+    setSearchTerm(params.get("search") || "");
+    setLocationTerm(params.get("location") || "");
+  }, []);
+
+  // Load jobs from live backend
   useEffect(() => {
     setIsLoggedIn(!!localStorage.getItem("access_token"));
 
     async function loadJobs() {
       try {
-        const response = await fetch(`${API_URL}/api/jobs/`);
+        const response = await fetch(`${API_URL}/api/jobs/`, {
+          cache: "no-store",
+        });
 
         if (!response.ok) {
           throw new Error("Unable to load jobs.");
@@ -65,6 +81,59 @@ export default function JobsPage() {
 
     loadJobs();
   }, []);
+
+  // Filter jobs by keyword and location
+  const filteredJobs = useMemo(() => {
+    const keyword = searchTerm.trim().toLowerCase();
+    const location = locationTerm.trim().toLowerCase();
+
+    return jobs.filter((job) => {
+      const company = job.company_name || job.company || "";
+
+      const searchableText = [
+        job.title,
+        company,
+        job.description,
+        job.requirements || "",
+        job.job_type,
+      ]
+        .join(" ")
+        .toLowerCase();
+
+      const matchesKeyword =
+        !keyword || searchableText.includes(keyword);
+
+      const matchesLocation =
+        !location ||
+        (job.location || "").toLowerCase().includes(location);
+
+      return matchesKeyword && matchesLocation;
+    });
+  }, [jobs, searchTerm, locationTerm]);
+
+  function handleSearch(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const params = new URLSearchParams();
+
+    if (searchTerm.trim()) {
+      params.set("search", searchTerm.trim());
+    }
+
+    if (locationTerm.trim()) {
+      params.set("location", locationTerm.trim());
+    }
+
+    router.push(
+      params.toString() ? `/jobs?${params.toString()}` : "/jobs"
+    );
+  }
+
+  function clearSearch() {
+    setSearchTerm("");
+    setLocationTerm("");
+    router.push("/jobs");
+  }
 
   function handleLogout() {
     localStorage.removeItem("access_token");
@@ -167,34 +236,71 @@ export default function JobsPage() {
       {/* Jobs Section */}
       <section className="mx-auto max-w-7xl px-5 py-14 md:px-8">
 
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-8">
+          <p className="text-sm font-bold uppercase tracking-widest text-blue-600">
+            Opportunities
+          </p>
 
-          <div>
-            <p className="text-sm font-bold uppercase tracking-widest text-blue-600">
-              Opportunities
-            </p>
+          <h2 className="mt-2 text-3xl font-black text-slate-900">
+            Latest Job Openings
+          </h2>
 
-            <h2 className="mt-2 text-3xl font-black text-slate-900">
-              Latest Job Openings
-            </h2>
-
-            <p className="mt-2 text-slate-500">
-              Find a position that fits your career goals.
-            </p>
-          </div>
-
-          {!loading && !error && (
-            <div className="rounded-xl border border-blue-200 bg-white px-5 py-3 shadow-sm">
-              <span className="text-2xl font-black text-blue-600">
-                {jobs.length}
-              </span>
-
-              <span className="ml-2 text-sm font-semibold text-slate-500">
-                Jobs Found
-              </span>
-            </div>
-          )}
+          <p className="mt-2 text-slate-500">
+            Find a position that fits your career goals.
+          </p>
         </div>
+
+        {/* Search Form */}
+        <form
+          onSubmit={handleSearch}
+          className="mb-10 grid gap-4 rounded-2xl border border-blue-100 bg-white p-5 shadow-sm md:grid-cols-[1fr_1fr_auto_auto]"
+        >
+          <input
+            type="text"
+            value={searchTerm}
+            onChange={(event) => setSearchTerm(event.target.value)}
+            placeholder="Job title, skill or keyword"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          />
+
+          <input
+            type="text"
+            value={locationTerm}
+            onChange={(event) => setLocationTerm(event.target.value)}
+            placeholder="City or location"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          />
+
+          <button
+            type="submit"
+            className="rounded-xl bg-blue-600 px-7 py-3 text-sm font-bold text-white shadow-md transition hover:bg-blue-700"
+          >
+            Search Jobs
+          </button>
+
+          <button
+            type="button"
+            onClick={clearSearch}
+            className="rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-bold text-slate-600 transition hover:bg-slate-100"
+          >
+            Clear
+          </button>
+        </form>
+
+        {/* Search Results Count */}
+        {!loading && !error && (
+          <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
+            <p className="font-semibold text-slate-600">
+              {filteredJobs.length} Jobs Found
+            </p>
+
+            {(searchTerm || locationTerm) && (
+              <p className="text-sm text-slate-500">
+                Search results for your selected filters
+              </p>
+            )}
+          </div>
+        )}
 
         {/* Loading */}
         {loading ? (
@@ -233,25 +339,32 @@ export default function JobsPage() {
             </button>
           </div>
 
-        ) : jobs.length === 0 ? (
+        ) : filteredJobs.length === 0 ? (
 
           <div className="rounded-3xl border-2 border-blue-100 bg-white p-14 text-center shadow-md">
             <div className="text-5xl">💼</div>
 
             <h3 className="mt-5 text-xl font-bold text-slate-900">
-              No Jobs Available
+              No Matching Jobs Found
             </h3>
 
             <p className="mt-2 text-slate-500">
-              Please check back later for new opportunities.
+              Try another keyword or location.
             </p>
+
+            <button
+              onClick={clearSearch}
+              className="mt-6 rounded-xl bg-blue-600 px-7 py-3 font-bold text-white transition hover:bg-blue-700"
+            >
+              Show All Jobs
+            </button>
           </div>
 
         ) : (
 
           <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
 
-            {jobs.map((job) => {
+            {filteredJobs.map((job) => {
               const company =
                 job.company_name || job.company || "Company";
 

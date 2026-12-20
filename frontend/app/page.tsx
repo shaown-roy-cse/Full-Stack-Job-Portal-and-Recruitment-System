@@ -1,4 +1,4 @@
-import { connection } from "next/server";
+﻿import { connection } from "next/server";
 
 export const instant = false;
 
@@ -150,7 +150,7 @@ export default async function Home() {
               href="/register"
               className="rounded-xl bg-violet-500 px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-violet-400"
             >
-              Get Started â†’
+              Get Started &rarr;
             </a>
           </div>
         </div>
@@ -191,7 +191,7 @@ export default async function Home() {
               className="mt-10 flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.07] p-3 shadow-2xl sm:flex-row"
             >
               <div className="flex flex-1 items-center gap-3 px-3">
-                <span className="text-xl text-violet-300">âŒ•</span>
+                <svg className="h-5 w-5 text-violet-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
                 <input
                   name="search"
                   placeholder="Job title, skill or keyword"
@@ -200,7 +200,7 @@ export default async function Home() {
               </div>
 
               <div className="flex flex-1 items-center gap-3 border-t border-white/10 px-3 sm:border-l sm:border-t-0">
-                <span>ðŸ“</span>
+                <svg className="h-5 w-5 text-violet-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
                 <input
                   name="location"
                   placeholder="City or location"
@@ -209,7 +209,7 @@ export default async function Home() {
               </div>
 
               <button className="rounded-xl bg-violet-500 px-7 py-4 text-sm font-bold text-white transition hover:bg-violet-400">
-                Find Opportunities â†’
+                Find Opportunities &rarr;
               </button>
             </form>
 
@@ -252,7 +252,7 @@ export default async function Home() {
                   </h3>
 
                   <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-2 text-xs font-bold text-emerald-300">
-                    â—  Live Database
+                      &#9679; Live Database
                   </span>
                 </div>
 
@@ -260,10 +260,10 @@ export default async function Home() {
 
                 <div className="mt-5 flex items-center justify-between">
                   <span className="text-sm text-slate-300">
-                    Explore open positions
+                    Explore &rarr;open positions
                   </span>
                   <a href="#jobs" className="font-bold text-violet-300">
-                    Explore â†—
+                    Explore &rarr;
                   </a>
                 </div>
               </div>
@@ -271,7 +271,7 @@ export default async function Home() {
               <div className="mt-6 space-y-3">
                 <div className="flex items-center gap-4 rounded-xl border border-white/5 bg-white/[0.04] p-4">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500/15 text-xl">
-                    ðŸš€
+                    
                   </div>
                   <div>
                     <p className="text-sm font-bold">Career Growth</p>
@@ -283,7 +283,7 @@ export default async function Home() {
 
                 <div className="flex items-center gap-4 rounded-xl border border-white/5 bg-white/[0.04] p-4">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-500/15 text-xl">
-                    ðŸ¤
+                    
                   </div>
                   <div>
                     <p className="text-sm font-bold">Meaningful Connections</p>
@@ -299,10 +299,10 @@ export default async function Home() {
 
         <div className="border-t border-white/10">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-8 px-6 py-6 text-xs font-semibold tracking-wide text-slate-400 sm:justify-between">
-            <span>âœ¦ DISCOVER</span>
-            <span>âœ¦ CONNECT</span>
-            <span>âœ¦ APPLY</span>
-            <span>âœ¦ GROW</span>
+            <span>01 / DISCOVER</span>
+            <span>02 / CONNECT</span>
+            <span>03 / APPLY</span>
+            <span>04 / GROW</span>
           </div>
         </div>
       </section>
@@ -438,7 +438,7 @@ export default async function Home() {
                     >
                       <span>View Job Details</span>
                       <span className="text-lg transition-transform duration-300 group-hover:translate-x-1">
-                        â†’
+                        
                       </span>
                     </a>
                   </div>
@@ -451,7 +451,7 @@ export default async function Home() {
 
           {jobs.length === 0 && (
             <div className="rounded-3xl border border-slate-200 bg-white p-16 text-center">
-              <div className="text-5xl">ðŸ’¼</div>
+              <div className="flex justify-center"><svg className="h-14 w-14 text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="7" width="18" height="14" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2" /></svg></div>
               <h3 className="mt-5 text-2xl font-black">
                 No opportunities available
               </h3>
@@ -466,7 +466,7 @@ export default async function Home() {
               href="/jobs"
               className="inline-flex items-center gap-3 rounded-xl border border-slate-300 bg-white px-8 py-4 text-sm font-bold text-[#101426] shadow-sm transition hover:border-violet-500 hover:text-violet-600"
             >
-              Explore All Opportunities â†—
+              Explore All Opportunities &rarr;
             </a>
           </div>
         </div>
@@ -497,7 +497,7 @@ export default async function Home() {
               href="/register"
               className="mt-9 inline-flex items-center gap-3 rounded-xl bg-violet-500 px-8 py-4 text-sm font-bold text-white transition hover:bg-violet-400"
             >
-              Start Hiring â†—
+              Start Hiring &rarr;
             </a>
           </div>
         </div>
@@ -534,13 +534,13 @@ export default async function Home() {
               Your next opportunity is waiting. Take the first step towards your dream career.
             </p>
             <a href="/jobs" className="mt-5 inline-block text-sm font-bold text-violet-400">
-              Explore Opportunities â†—
+              Explore Opportunities &rarr;
             </a>
           </div>
         </div>
 
         <div className="border-t border-white/10 px-6 py-7 text-center text-xs text-slate-500">
-          Â© 2026 CareerNest. All rights reserved.
+          © 2026 CareerNest. All rights reserved.
           <p className="mt-2">
             Powered by Next.js & Django REST Framework.
           </p>
@@ -549,3 +549,5 @@ export default async function Home() {
     </main>
   );
 }
+
+

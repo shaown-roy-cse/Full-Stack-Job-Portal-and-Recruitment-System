@@ -100,3 +100,6 @@ backend/jobs_backup.json
 # Local recovery and sensitive files
 backend/config/settings_recovery.py
 backend/recover_user.py
+
+# Local settings backup
+backend/config/settings.py.local-backup
